@@ -1,0 +1,371 @@
+[
+  {
+    "stats": {
+      "m": 1,
+      "mode": 1,
+      "breakdown": {
+        "3": 236,
+        "6": 593,
+        "ordinary": 104
+      },
+      "linkLeaves": 933,
+      "histogramClasses": 1008,
+      "labeledLinks": 12990,
+      "initialStates": 8,
+      "trimmedStates": 8,
+      "shapes": [
+        {
+          "z": 0,
+          "r": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "columns": 33,
+          "tuples": {
+            "tuples": 15108,
+            "valid": 177,
+            "n": 16772,
+            "count": 177
+          },
+          "afterSym": 35,
+          "matched": 33,
+          "passedPairs": 8,
+          "survivors": 4
+        },
+        {
+          "z": 0,
+          "r": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "columns": 34,
+          "tuples": {
+            "tuples": 10144,
+            "valid": 203,
+            "n": 12193,
+            "count": 203
+          },
+          "afterSym": 109,
+          "matched": 59,
+          "passedPairs": 24,
+          "survivors": 11
+        },
+        {
+          "z": 1,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 29,
+          "tuples": {
+            "tuples": 38116,
+            "valid": 1409,
+            "n": 58962,
+            "count": 1447
+          },
+          "afterSym": 778,
+          "matched": 1513,
+          "passedPairs": 4,
+          "survivors": 0
+        },
+        {
+          "z": 1,
+          "r": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "columns": 29,
+          "tuples": {
+            "tuples": 1143,
+            "valid": 379,
+            "n": 6965,
+            "count": 869
+          },
+          "afterSym": 462,
+          "matched": 938,
+          "passedPairs": 42,
+          "survivors": 0
+        },
+        {
+          "z": 3,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 22,
+          "tuples": {
+            "tuples": 1179,
+            "valid": 517,
+            "n": 8685,
+            "count": 985
+          },
+          "afterSym": 562,
+          "matched": 30616,
+          "passedPairs": 143,
+          "survivors": 0
+        },
+        {
+          "z": 4,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 30,
+          "tuples": {
+            "tuples": 72428,
+            "valid": 3025,
+            "n": 115300,
+            "count": 3096
+          },
+          "afterSym": 1562,
+          "matched": 1814,
+          "passedPairs": 3,
+          "survivors": 0
+        },
+        {
+          "z": 11,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 17,
+          "tuples": {
+            "tuples": 2592,
+            "valid": 896,
+            "n": 17409,
+            "count": 2366
+          },
+          "afterSym": 483,
+          "matched": 2507325,
+          "passedPairs": 114,
+          "survivors": 0
+        },
+        {
+          "z": 12,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 29,
+          "tuples": {
+            "tuples": 13878,
+            "valid": 9444,
+            "n": 309438,
+            "count": 56657
+          },
+          "afterSym": 28419,
+          "matched": 3606068,
+          "passedPairs": 187,
+          "survivors": 18
+        }
+      ],
+      "survivors": 33
+    },
+    "results": {
+      "potential": 33,
+      "complete": 1,
+      "survivors": 0
+    }
+  },
+  {
+    "stats": {
+      "m": 1,
+      "mode": 2,
+      "breakdown": {
+        "4": 15,
+        "5": 30,
+        "8": 87,
+        "ordinary": 104
+      },
+      "linkLeaves": 236,
+      "histogramClasses": 314,
+      "labeledLinks": 1778,
+      "initialStates": 9,
+      "trimmedStates": 8,
+      "shapes": [
+        {
+          "z": 0,
+          "r": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "columns": 28,
+          "tuples": {
+            "tuples": 170,
+            "valid": 1,
+            "n": 179,
+            "count": 1
+          },
+          "afterSym": 1,
+          "matched": 1,
+          "passedPairs": 1,
+          "survivors": 1
+        },
+        {
+          "z": 0,
+          "r": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "columns": 32,
+          "tuples": {
+            "tuples": 4310,
+            "valid": 63,
+            "n": 4981,
+            "count": 63
+          },
+          "afterSym": 37,
+          "matched": 30,
+          "passedPairs": 11,
+          "survivors": 1
+        },
+        {
+          "z": 1,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 30,
+          "tuples": {
+            "tuples": 2236,
+            "valid": 35,
+            "n": 2789,
+            "count": 35
+          },
+          "afterSym": 15,
+          "matched": 78,
+          "passedPairs": 0,
+          "survivors": 0
+        },
+        {
+          "z": 1,
+          "r": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "columns": 9,
+          "tuples": {
+            "tuples": 2,
+            "valid": 1,
+            "n": 11,
+            "count": 1
+          },
+          "afterSym": 1,
+          "matched": 96,
+          "passedPairs": 0,
+          "survivors": 0
+        },
+        {
+          "z": 2,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 28,
+          "tuples": {
+            "tuples": 6839,
+            "valid": 319,
+            "n": 11668,
+            "count": 323
+          },
+          "afterSym": 323,
+          "matched": 133,
+          "passedPairs": 0,
+          "survivors": 0
+        },
+        {
+          "z": 12,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 29,
+          "tuples": {
+            "tuples": 1595,
+            "valid": 1314,
+            "n": 50564,
+            "count": 9975
+          },
+          "afterSym": 5211,
+          "matched": 82659,
+          "passedPairs": 53,
+          "survivors": 4
+        },
+        {
+          "z": 32,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 28,
+          "tuples": {
+            "tuples": 11121,
+            "valid": 769,
+            "n": 21449,
+            "count": 894
+          },
+          "afterSym": 255,
+          "matched": 394,
+          "passedPairs": 0,
+          "survivors": 0
+        },
+        {
+          "z": 33,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 32,
+          "tuples": {
+            "tuples": 814,
+            "valid": 628,
+            "n": 12911,
+            "count": 2153
+          },
+          "afterSym": 595,
+          "matched": 92157,
+          "passedPairs": 0,
+          "survivors": 0
+        }
+      ],
+      "survivors": 6
+    },
+    "results": {
+      "potential": 6,
+      "complete": 25769,
+      "survivors": 0
+    }
+  }
+]

@@ -1,0 +1,147 @@
+{
+  "stats": {
+    "m": 3,
+    "linkLeaves": 520,
+    "histogramClasses": 394,
+    "labeledLinks": 1685,
+    "initialStates": 9,
+    "trimmedStates": 5,
+    "shapes": [
+      {
+        "z": 0,
+        "r": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "columns": 23,
+        "tuples": {
+          "tuples": 113,
+          "valid": 8,
+          "n": 185,
+          "count": 8
+        },
+        "afterSym": 8,
+        "matched": 8,
+        "passedPairs": 8,
+        "survivors": 8
+      },
+      {
+        "z": 1,
+        "r": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "columns": 22,
+        "tuples": {
+          "tuples": 154,
+          "valid": 4,
+          "n": 192,
+          "count": 4
+        },
+        "afterSym": 2,
+        "matched": 6,
+        "passedPairs": 0,
+        "survivors": 0
+      },
+      {
+        "z": 11,
+        "r": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "columns": 27,
+        "tuples": {
+          "tuples": 65,
+          "valid": 7,
+          "n": 128,
+          "count": 7
+        },
+        "afterSym": 7,
+        "matched": 198,
+        "passedPairs": 183,
+        "survivors": 24
+      },
+      {
+        "z": 30,
+        "r": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "columns": 43,
+        "tuples": {
+          "tuples": 43,
+          "valid": 2,
+          "n": 61,
+          "count": 2
+        },
+        "afterSym": 2,
+        "matched": 288,
+        "passedPairs": 144,
+        "survivors": 0
+      },
+      {
+        "z": 31,
+        "r": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "columns": 6,
+        "tuples": {
+          "tuples": 1,
+          "valid": 1,
+          "n": 10,
+          "count": 1
+        },
+        "afterSym": 1,
+        "matched": 1728,
+        "passedPairs": 1728,
+        "survivors": 0
+      }
+    ],
+    "survivors": 32
+  },
+  "ledger": [
+    [
+      10080,
+      1704,
+      1644,
+      1260,
+      0,
+      0
+    ],
+    [
+      80640,
+      13524,
+      13044,
+      10080,
+      0,
+      0
+    ],
+    [
+      120960,
+      20196,
+      19476,
+      15120,
+      0,
+      0
+    ],
+    [
+      40320,
+      6540,
+      6312,
+      5220,
+      180,
+      0
+    ]
+  ]
+}

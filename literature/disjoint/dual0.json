@@ -1,0 +1,549 @@
+{
+  "scope": "delta=2, other four-sets disjoint, magnitudes 1..3, zero residual",
+  "rootReports": [
+    {
+      "m": 1,
+      "linkLeaves": 104,
+      "histogramClasses": 184,
+      "labeledLinks": 889,
+      "initialStates": 3,
+      "trimmedStates": 3,
+      "shapes": [
+        {
+          "z": 0,
+          "r": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "columns": 32,
+          "tuples": {
+            "tuples": 4096,
+            "valid": 82,
+            "n": 4866,
+            "count": 82
+          },
+          "afterSym": 23,
+          "matched": 16,
+          "passedPairs": 14,
+          "survivors": 9
+        },
+        {
+          "z": 1,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 28,
+          "tuples": {
+            "tuples": 21748,
+            "valid": 1011,
+            "n": 36038,
+            "count": 1040
+          },
+          "afterSym": 295,
+          "matched": 274,
+          "passedPairs": 62,
+          "survivors": 0
+        },
+        {
+          "z": 12,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 29,
+          "tuples": {
+            "tuples": 8231,
+            "valid": 6467,
+            "n": 213946,
+            "count": 40291
+          },
+          "afterSym": 5338,
+          "matched": 271442,
+          "passedPairs": 1576,
+          "survivors": 329
+        }
+      ],
+      "survivors": 338
+    },
+    {
+      "m": 2,
+      "linkLeaves": 1606,
+      "histogramClasses": 378,
+      "labeledLinks": 1911,
+      "initialStates": 16,
+      "trimmedStates": 7,
+      "shapes": [
+        {
+          "z": 0,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 42,
+          "tuples": {
+            "tuples": 6623,
+            "valid": 117,
+            "n": 7679,
+            "count": 117
+          },
+          "afterSym": 16,
+          "matched": 13,
+          "passedPairs": 8,
+          "survivors": 6
+        },
+        {
+          "z": 1,
+          "r": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "columns": 23,
+          "tuples": {
+            "tuples": 168,
+            "valid": 0,
+            "n": 168,
+            "count": 0
+          },
+          "afterSym": 0,
+          "matched": 0,
+          "passedPairs": 0,
+          "survivors": 0
+        },
+        {
+          "z": 11,
+          "r": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "columns": 26,
+          "tuples": {
+            "tuples": 207,
+            "valid": 6,
+            "n": 266,
+            "count": 6
+          },
+          "afterSym": 1,
+          "matched": 0,
+          "passedPairs": 0,
+          "survivors": 0
+        },
+        {
+          "z": 12,
+          "r": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "columns": 13,
+          "tuples": {
+            "tuples": 29,
+            "valid": 6,
+            "n": 101,
+            "count": 7
+          },
+          "afterSym": 5,
+          "matched": 0,
+          "passedPairs": 0,
+          "survivors": 0
+        },
+        {
+          "z": 30,
+          "r": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "columns": 33,
+          "tuples": {
+            "tuples": 3364,
+            "valid": 353,
+            "n": 8977,
+            "count": 866
+          },
+          "afterSym": 147,
+          "matched": 707,
+          "passedPairs": 62,
+          "survivors": 24
+        },
+        {
+          "z": 31,
+          "r": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "columns": 36,
+          "tuples": {
+            "tuples": 522,
+            "valid": 43,
+            "n": 943,
+            "count": 49
+          },
+          "afterSym": 18,
+          "matched": 2340,
+          "passedPairs": 93,
+          "survivors": 16
+        },
+        {
+          "z": 63,
+          "r": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "columns": 33,
+          "tuples": {
+            "tuples": 81,
+            "valid": 0,
+            "n": 81,
+            "count": 0
+          },
+          "afterSym": 0,
+          "matched": 0,
+          "passedPairs": 0,
+          "survivors": 0
+        }
+      ],
+      "survivors": 46
+    },
+    {
+      "m": 3,
+      "linkLeaves": 520,
+      "histogramClasses": 394,
+      "labeledLinks": 1685,
+      "initialStates": 9,
+      "trimmedStates": 5,
+      "shapes": [
+        {
+          "z": 0,
+          "r": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "columns": 23,
+          "tuples": {
+            "tuples": 113,
+            "valid": 8,
+            "n": 185,
+            "count": 8
+          },
+          "afterSym": 8,
+          "matched": 8,
+          "passedPairs": 4,
+          "survivors": 4
+        },
+        {
+          "z": 1,
+          "r": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "columns": 22,
+          "tuples": {
+            "tuples": 154,
+            "valid": 4,
+            "n": 192,
+            "count": 4
+          },
+          "afterSym": 2,
+          "matched": 6,
+          "passedPairs": 0,
+          "survivors": 0
+        },
+        {
+          "z": 11,
+          "r": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "columns": 27,
+          "tuples": {
+            "tuples": 65,
+            "valid": 7,
+            "n": 128,
+            "count": 7
+          },
+          "afterSym": 7,
+          "matched": 198,
+          "passedPairs": 171,
+          "survivors": 156
+        },
+        {
+          "z": 30,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 43,
+          "tuples": {
+            "tuples": 43,
+            "valid": 2,
+            "n": 61,
+            "count": 2
+          },
+          "afterSym": 2,
+          "matched": 288,
+          "passedPairs": 0,
+          "survivors": 0
+        },
+        {
+          "z": 31,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "columns": 6,
+          "tuples": {
+            "tuples": 1,
+            "valid": 1,
+            "n": 10,
+            "count": 1
+          },
+          "afterSym": 1,
+          "matched": 1728,
+          "passedPairs": 0,
+          "survivors": 0
+        }
+      ],
+      "survivors": 160
+    }
+  ],
+  "cases": [
+    {
+      "m": 1,
+      "n": 1,
+      "fourLabelScreen": [
+        8137,
+        363,
+        209,
+        1196,
+        536198
+      ],
+      "oneLabelAndMatching": [
+        228,
+        20320,
+        16,
+        2048
+      ],
+      "parityAndBudget": [
+        2048,
+        512,
+        0
+      ],
+      "parityProfiles": {
+        "0_38": 512
+      }
+    },
+    {
+      "m": 1,
+      "n": 2,
+      "fourLabelScreen": [
+        8637,
+        78,
+        2,
+        48,
+        288
+      ],
+      "oneLabelAndMatching": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "parityAndBudget": [
+        0,
+        0,
+        0
+      ],
+      "parityProfiles": {}
+    },
+    {
+      "m": 1,
+      "n": 3,
+      "fourLabelScreen": [
+        8814,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oneLabelAndMatching": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "parityAndBudget": [
+        0,
+        0,
+        0
+      ],
+      "parityProfiles": {}
+    },
+    {
+      "m": 2,
+      "n": 1,
+      "fourLabelScreen": [
+        5292,
+        114,
+        6,
+        144,
+        288
+      ],
+      "oneLabelAndMatching": [
+        120,
+        240,
+        0,
+        0
+      ],
+      "parityAndBudget": [
+        0,
+        0,
+        0
+      ],
+      "parityProfiles": {}
+    },
+    {
+      "m": 2,
+      "n": 2,
+      "fourLabelScreen": [
+        5292,
+        6,
+        6,
+        144,
+        864
+      ],
+      "oneLabelAndMatching": [
+        120,
+        720,
+        0,
+        0
+      ],
+      "parityAndBudget": [
+        0,
+        0,
+        0
+      ],
+      "parityProfiles": {}
+    },
+    {
+      "m": 2,
+      "n": 3,
+      "fourLabelScreen": [
+        5296,
+        144,
+        36,
+        216,
+        23328
+      ],
+      "oneLabelAndMatching": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "parityAndBudget": [
+        0,
+        0,
+        0
+      ],
+      "parityProfiles": {}
+    },
+    {
+      "m": 3,
+      "n": 1,
+      "fourLabelScreen": [
+        576,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oneLabelAndMatching": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "parityAndBudget": [
+        0,
+        0,
+        0
+      ],
+      "parityProfiles": {}
+    },
+    {
+      "m": 3,
+      "n": 2,
+      "fourLabelScreen": [
+        576,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oneLabelAndMatching": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "parityAndBudget": [
+        0,
+        0,
+        0
+      ],
+      "parityProfiles": {}
+    },
+    {
+      "m": 3,
+      "n": 3,
+      "fourLabelScreen": [
+        576,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oneLabelAndMatching": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "parityAndBudget": [
+        0,
+        0,
+        0
+      ],
+      "parityProfiles": {}
+    }
+  ]
+}

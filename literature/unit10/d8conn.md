@@ -1,0 +1,9 @@
+# Ten negative units, d=8: connected actual supports are impossible
+
+Work as in u10-low.md, in particular assuming the structural/g97-proof.md minimum-26 and \(K\ge14\) theorem in this branch. Join two of the ten negative supports by J-adjacency if their intersection has size four. For every quartet Q with \(h(Q)>2\), assign \(h(Q)-2\) tasks, each to two negative supports through Q, without reusing a support at that quartet. This is possible by \(2(h(Q)-2)\le\mu_Q\), where \(\mu_Q\) counts those supports. The graph X of assigned pairs has K edges and is simple, since every pair determines its quartet by intersection. It is a subgraph of J and every edge at any given support has a different intersection quartet there. The degree is at most four: five bad quartets in a negative support A would need at least 15 H-triple incidences, exceeding \(2h(A)\le14\).
+
+Suppose J connected. Since \(K\ge14\), X contains a cycle. Start an ordering with a shortest X-cycle, in cyclic order, then extend it one support at a time along J-edges from the earlier supports. The cycle is induced in X by shortestness. The first support uses five labels; the other nine introduce at most one label apiece. At least twelve distinct labels occur by u10-low.md §2. Therefore at most two of those nine steps introduce no label.
+
+A vertex with at least two preceding X-neighbors introduces no label: its two distinct intersection quartets cover the support. The final vertex of the chosen cycle has exactly two preceding X-neighbors; at most one other vertex can have two or more and its degree is at most four. Counting all X-edges at their later endpoints gives \(K\le9+(2-1)+(4-1)=13\), impossible.
+
+This argument concerns connectedness of actual J, not of X. The upper bound does not require X to be connected.

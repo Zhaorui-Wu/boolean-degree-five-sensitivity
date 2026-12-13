@@ -1,0 +1,21 @@
+# One double, eight units: disconnected with a full cycle of length ≥4 and two components
+
+Continue under H8mark.md and H8part.md, in particular the projected graph H′ resulting from a minimum internal repair of A and the eight-unit union lower bound eleven. We exclude 6+2, 4+4, and the branch of 5+3 in which the five-component is full, **including** when both components are full. The other branch of 5+3 and the two three-component partitions are not covered here.
+
+Let the full cycle Y have core U of three points and petals R, |R|=m≥4. The other component X is connected on n=8−m rows with projected cost ≥n−1. Every U+r has exactly the three mandatory original H faces other than U and no positive quintic through it: it is bad after the repair, hence exterior to A, and its unit multiplicity is two. Each pair ij of U must be contained in an additional exceptional nonsingleton by the argument in H743full.md. Indeed, if not, the only nonordinary contributions through ij are from Y. Thus t_U is ordinary and the positive graph of extensions of U has 4−t_U+m≥4+m ordinary edges, confined to the 11−m exterior labels. For each such label y the quintic extension graph through ijy is simple even of size 0,1,4 or 5, forcing its degree at U−ij at most two. This leaves at most 11−m<4+m positive edges.
+
+## Exact check
+
+Run `node bool145-alternative-H8wide.js` or call verifyWide() and compare H8wide.json. The script returns up to ten counterexamples per size in the ex arrays; all are empty.
+
+* The connected growth and exhaustive projection for X are those of H8part.md. With the fourth argument true the check drops quartet loads outside X, since the other component may support such quartets. For each X with a projection of cost ≥n−1, intersect its lists of required bad quartets and its lists of required present triples over **all** such projections. These requirements still hold in H and every required bad quartet is outside A. If it has multiplicity two in X, no positive quintic contains it. Dropping other information only relaxes the problem.
+* Place U, then the m disjoint-from-U petals R, by initial segments in equal columns of the earlier sets as in H7331.md. Require unit union ≥11. Reject U itself a forced triple and any unit with over seven required triples from either component. Enumerate every cycle on R up to rotation and reversal by starting at its least element and ordering its two neighbors. Forbid X and Y rows meeting in four or more points. Keep one representative per canonical key, coloring X and Y separately (including when n=m). Equal keys imply a row permutation preserving both colors and exhibiting the same multiset of incidence columns, hence a label permutation. The core and petals are recovered as the intersection and remaining union of Y; mandatory X information is intrinsically defined by its set of rows.
+* Place A by initial segments among equal unit-incidence columns and require it distinct from every unit and not containing a required bad quartet. Apply the exact H8mark.md guards (1)–(4), coarse bound, ten-set cancellation with maximum positive value three and the required multiplicity-two bans above, then the same residual catalogs, row-subset intervals, ordered mask assignment, pair compatibility and distinctness checks. At a full assignment test the pair requirement: each of the three core pairs occurs somewhere in X, A or the residual supports. The column-order reductions preserve all these tests.
+* Ledger summed over X at each n:
+
+      n    classes    A trials   coarse     ten    boards     nodes    leaves   pair pass
+      2        119       72031      760     135       135      3315         0          0
+      3        445      288420    24275    8088     10045    487931      4529          0
+      4       1081      703841    62706   29375     37421   2116828     31792          0
+
+Here leaves are distinct complete residual assignments before the core-pair requirement, not counts up to isomorphism. This proves the stated exclusion for any minimum internal repair giving those component costs.

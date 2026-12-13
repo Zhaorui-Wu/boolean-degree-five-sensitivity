@@ -1,0 +1,17 @@
+# Reverse unit/heavy dispositions in derivative union seven
+
+This is a companion to P7end.md with **exactly** its polynomial assumptions and incidence, parity and interval tests, except reversing the disposition of the unit-side and heavy-side private D labels. The two negative quintics overlap in exactly two labels; deleting the distinguished coordinate o, q_Q=−1 and q_R=−2 with |Q∩R|=1. There is one q_D=2 and no other q,b departures, c=1 or 2. The orientations below use (common, unit only, heavy only) counts of D:
+
+* (0,3,1): I=D consists of three unit-side labels followed by one heavy-side label. The private anchors have positiveLink overlap parameters (m,r)=(1,2) on the unit side, (2,0) on the heavy side.
+* (1,2,1): I consists of two unit-side labels followed by one heavy-side label. The shared label x=3 is in D, outside I. Private anchor parameters are (1,2) on the unit side, (2,1) on the heavy side.
+
+In the computation the parameter a is the unit-side private count, b=1 the heavy-side private count. Thus the heavy-side representative in the exterior membership code is taken from row a. The remaining formulas of P7end.md are invariant in the side counts: all three signed exceptional quartets meet I, there is at most one D label in J, and the two negative quartets intersect in only one label. The shared-label subtraction and the x-pair tests are used only for (1,2,1). In particular a triple in J not lying in a negative has an ordinary pair also in these dispositions.
+
+If propagating the integer interval rows of P7end.md alone fails to give a contradiction, branch on the first variable whose interval is nonsingleton, trying every integer in its current interval and propagating the same constraints again. Try the pair activities, residual quartet indicators, pair b variables and triple T values in that order. The node guard throws rather than discarding a branch. Any feasible point would reach a full singleton leaf.
+
+## Result and checks
+
+Neither disposition has a solution. Run `node bool145-alternative-P7revfull.js 3` for (0,3,1), or argument 2 for (1,2,1). As before compare the first object of each single-element output array to the corresponding P7revfull3.json or P7revfull2.json. Direct calls are verify7(3), verify7(2). The shared test7 implementation of P7end.js is unchanged through the first pass of interval propagation.
+
+* (0,3,1): 9,723 core tuples passing p, 6,920 passing the signed cap, 36,839 column multisets, 3,114 after balance, 3,996 lifts. Of these 36 pass parity, 30 survive the activity and known-incidence tests, and none passes the pair translations and count test.
+* (1,2,1): 7,673 core tuples passing p, 7,577 passing the cap, 139,514 column multisets and 38,579 after balance. There are 60,899 lifts, 2,640 passing parity, 2,637 surviving the activity and known-incidence tests, 1,126 passing pair translations and 826 simultaneous-interval survivors. Initial integer propagation leaves two assignments with unconstrained widths shown in the receipt. Branching and further propagation leave none. The three live visits include those two root visits and one child, not the failed trials; 1,441 integer row sweeps are counted, including partial final sweeps.

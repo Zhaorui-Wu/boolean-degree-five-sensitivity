@@ -1,0 +1,6 @@
+# Preserve the exact bytes of the archived proofs and reference data.
+* -text
+*.md diff
+*.js diff
+*.cjs diff
+*.json diff

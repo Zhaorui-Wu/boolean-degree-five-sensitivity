@@ -1,0 +1,69 @@
+# One negative double plus nine unit negatives: no four-face internal quartet
+
+Use the normalized self-dual, all-pair-one setting of H8mark.md. Now there are nine unit negatives and one heavy A of coefficient −2, leaving exactly two residual half-units. These are two letters from S (singleton 0 or 3), B (cubic −2 or 1), P (quintic +2). All other positive quintics are ordinary, all other cubics 0 or −1, all other singletons 1 or 2. Use the same graph H of 130 false triples, minimum deletion distance d≥8 and quartet identities. In particular, if d=8 then the maximum numbers M_v of hits through v over all optimal repairs satisfy ∑M_v≤26 and s_v≤3−M_v, and K=∑_Q max(h_Q−2,0)≥14 (structural/g97-proof.md).
+
+## Point guards
+
+Write δ(v) for the number of distinct incident negatives and w(v) for the number of incident residual letters.
+
+* δ+w≥3, so δ=0 is impossible. At δ=1, both S and B must occur at v by H8mark.md (including BBboth.md and BBexterior.md), for either negative weight. Hence at most one point of degree one.
+* At δ=2 among two units, w=2 is necessary. A sole residual at the point is impossible for S (literature/pairdual/dual0c, dual1c, dual3c and spectral/overlap3derivUnitsWide at actual intersection three), B (literature/pairdual/sole-b-unit.md), and P (pos56.md, literature/positive for the larger unions). These are used only in their local scopes, i.e. no other local departure. For a mixed pair we use only w≥1 and impossibility of sole S, by the same singleton results.
+* At δ=3, a clean point w=0 is impossible among three units, or among A and two units whose original intersection has size four (H8431.md, H8332.md). With A, also disallow a clean point if one negative has three or more private labels relative to the other two or if the three negatives have common intersection of size three and union of size six (H8mark.md).
+
+## Erasing W
+
+Suppose W⊂A has all four faces in H. By the quartet cap, k≥2 unit negatives also contain W. These k units and A consist of W plus distinct tips. Write X for the remaining 9−k units. Erase all four W faces to get H′; as in H8mark.md its quartet cap uses X alone. In particular, in H′ only quartets repeated within a four-overlap component of X can be bad, i.e. have at least three faces. The repair distance d′ of H′ is at least five, since four further deletions would yield d=8 with three hits at every W-label, requiring at least four singleton half-units. Thus 9−k≥5 by structural/z1-four.md.
+
+Outside W, each label not on X has δ≤1, so at least nine exterior labels lie on X. In particular k=4 is impossible: X would be a full length-five cycle, with only eight labels. With k=2 each label on W but not on X has δ=3 with A and two units meeting in four, so needs w≥1. If X covers only nine exterior labels then the one uncovered label consumes SB, leaving at most two other incidences; hence at least two W labels are on X. Thus for k=2 the union size is at least ten.
+
+For an exterior label other than the heavy tip, the point guards imply δ+w≥4 except possibly at the unique SB point of degree one. At the heavy tip the bound is three. With h=∑_{U∈X}|U∩W| the exterior incidence sum of negatives is 46−4k−h. Writing R₁,R₃ for the numbers of S and B, we get
+\[
+ h\le17-4k-4R_1-2R_3+[\text{both S and B}].
+\]
+For computation let w₀ be the number of W labels not on X when k=2, else zero; L=∑_{v∉W}max(4−δ_X(v),0). Adding the k+1 tips lowers L by at most k+1, so L+w₀≤k+12 (≤k+7 if SB forced). If z and o are the numbers of exterior X-degrees zero and one, require z≤1 and z+o≤k+2: each such point needs a tip except possibly the unique SB point. SB is forced if z>0 or o>k+1. After placing tips, require δ≥1 everywhere and at most one degree-one label. Require ∑_{v∉W}max(4−δ(v),0)+w₀≤11 (≤6 if there is a degree-one point).
+
+## Projected costs
+
+For each component Y of X under four-overlaps let its projected cost be the minimum deletions repairing just its bad quartets in H′. Write e for the sum of these costs and E for the sum of the **separate maxima** over allowed local projections. Thus E≥e≥d′≥5. A component of j rows costs at most j, with a singleton costing zero and a pair at most one. For maxima one can impose the cap only at quartets inside Y (other components may have other bad quartets), and use at most seven forced H faces in each unit by inversion.
+
+First suppose X consists of one connected seven-row component. Its union has size 10 or 11, at least nine outside W, so it contains at most two W labels. Thus there is no exterior quartet repeated between X and one of the W-units; no W face in any X row; no quartet other than W in A with four faces (such a quartet would need at least two X rows). In a connected growth order at most one row after the first adds no fresh label. Before that row every five-clique of the pair co-occurrence graph is an existing row, by induction on fresh additions: the new label is adjacent only to the four retained labels. The nonfresh addition can therefore repeat at most two distinct quartet faces, since three would already cover all its ten pairs. Every other addition repeats at most one face. Thus ∑_Q max(μ_X(Q)−1,0)≤7, where μ_X counts rows containing Q. Internal quartets contribute at most six to K, so K≤13 and d≥9. A repair of A costs at most three, and all bad exterior quartets have unchanged faces in H′. It follows that e≥6.
+
+In all other partitions, whenever e=5 the sum of the componentwise pointwise maximum hit counts, summed also over points, is at least 18. Here the sums are over individual minimum repairs to the displayed bad requirements. This is verified by the projection table below. At cost zero the bound used is zero, and an adjacent pair costing one gives four as every one of the three present faces can be deleted. For j≥3 the entries are minima from the table() procedure; a missing entry is not used:
+
+    j    cost:minimum
+    3    1:3   2:8   3:12
+    4    2:6   3:10  4:16
+    5    4:14  5:20
+    6    5:18  6:24
+
+Indeed the partitions with possible sum five are 6, 5+1, 4+2, 3+3 at six rows; and 6+1, 5+2, 4+3, 5+1+1, 4+2+1, 3+3+1, 3+2+2 at seven disconnected rows.
+
+Let F₀ be the W faces contained in some X row. If e=5 and |F₀|≤1, apply the H7mark.md touch lemma exactly as in H8mark.md. Any external bad quartet involving a W face needs at least two units, at most one W-unit, so that face lies in F₀. Any other internal quartet with four faces contains a W face in F₀ also. Thus there is a fixed internal repair of size at most three containing F₀. Combined with any componentwise optimal covers in H′ this gives at most eight deletions, necessarily exactly eight without overlaps. Therefore ∑M_v≥9+18, impossible. So e=5 requires |F₀|≥2, giving h≥6 and W⊂∪X (two distinct W faces must be in different rows). The exterior incidence bound excludes k=3, and with k=2 excludes SB so all ten exterior labels are also covered. Therefore k=3 needs e≥6, with partitions only 6 or 3+3, while k=2 and E=5 needs full union size fourteen and at least two W faces on X.
+
+## Exact checker
+
+Run node on bool145-alternative-H9mark.js or call verifyH9mark(start,end), half-open bounds 0 through 10, default full. Compare H9mark.json. No external runtime files.
+
+1. The CC, largeCC, canon and exact routines are as in H8part.md. Generate connected rows by adjacency to an earlier row; fresh labels are interchangeable. In size seven retain a prefix only if even adding one fresh label at every remaining step can reach ten. Equal keys guarantee a relabeling: they are sorted incidence columns after a row permutation. The target costs in table(j) for j=3,4,5,6,7 are respectively 1,2,4,5,6, the minimum needed in the listed partitions. Discard components with raw capacity ∑min(2,⌊μ_Q/2⌋) too small. For each repeated quartet, choose absence of a bad requirement (cap two) or each allowed assignment of its three or four faces, enforcing consistency and caps. Prefix pruning uses a clipped cover number on chosen bad quartets plus remaining capacities, and only rejects if that sum is too small. For survivors enumerate minimum covers including ties by branching over each present face in a still-bad quartet. This yields the minima above and maxima for E. At seven rows, the cost-six and cost-seven minima are 24 and 28.
+2. In Xset, place each new component by grouping its points by identical incidence in the new rows. For each group enumerate how many come from each existing equal-incidence column class (including unused labels), using initial segments among still-available labels in that class. This loses no placement up to permutations fixing all previously chosen data. Components cannot meet in a four-overlap. Before completion bound E using j for a future component of size j≥3, zero for a singleton and one for a pair; maximum future union gain j+4. If the bound on E is exactly five, full union is necessary. Fold by canonical keys; E is invariant since the four-overlap decomposition is intrinsic.
+3. Mark W and then its unordered tips also by initial segments of equal columns. Forbid W contained in X, and apply the incidence and F₀ tests above. At any ten-set, the sum of products of complementary quintic coefficients is zero. For disjoint X rows, allow cancellation up to two per X negative whose complement is not already negative. If insufficient, at least one further negative must lie in the ten-set: require W and at least one tip in it. Try each designation of the heavy tip. Repeat the ten-set upper bound with all negatives and their actual magnitudes, excluding W cofaces from cancellation when k=2 (the total through W is at most −4, already met).
+4. The point types gtype and catalog implement the point guards (type 3 in the catalog is unused). Try all six residual kinds, allowing at most one singleton at a point. Use domain, feasible and assign exactly as in H8332.md, with the same lexicographic point/row symmetry argument. For each subset of residual rows their combined sizes must fall between the sums of the local minima and maxima. Recursively impose capacities and distinct supports. Two points with no common negative or exceptional cubic cannot share exactly one doubled positive by the private-tip pair guard. All point and residual symmetry tests preserve the marked data since the negative columns distinguish A and each W-unit.
+5. For a component recognized by cyc (common triple T, m petals each used twice in m rows), the rows form a simple cycle by connectedness. Its maximum in the projection table is m: selecting just the three faces other than T in each repeated quartet realizes this, with no triple shared among the m requirements. Thus at most E−5 of these components can have cost below m (E−6 if k=3 or |F₀|≤1). Test all subsets of up to this many potentially deficient cycles, imposing no requirements from those skipped. A retained cycle is full in H′, so by structural/z1-four.md its mandatory faces are precisely as stated. If T⊂W, every petal lies outside W (otherwise an erased face is mandatory); restoring T gives four original faces at every T+p, requiring additional negative weight at least two. At most one W-unit and for at most one p the heavy row can contribute, impossible. If T is not a W face then |(T+p)∩W|≥3 erases a mandatory face. Thus every petal quartet meets W in at most two and receives no further negatives; it originally has three faces, T true and no positive extension.
+6. For each retained three-cycle use structural/z1-petal3.md including its last three refinements: at least one core pair must be met by another nonsingleton exception besides any exception at T itself; each core point must be met; if the only added exception at a point meets just that one core label, it must be A. For m≥4 every core pair needs an added nonsingleton exception by H8wide.md: otherwise the positive graph through T needs at least 4+m edges on 11−m exterior labels of degrees at most two. Further, for v(Q)=q[Q]/2, the sum of v(T+y) on these exterior labels equals 4−t_T+m. Thus at least 2m−7−t_T labels y require v(T+y)=2. Use upper bound 0 for t_T or 1 when T itself is B. For each such y use the structural/z0-qplus.md witness test of H8431.md, **without** any extra term for T⊂A here.
+7. No positive departure may extend a banned quartet. The knownValid test uses exactly the H8332.md late code 3 rule: ten-set cancellation with all positive departures explicit, inferring an ordinary positive if its loss would violate the upper bound; ceiling of half the known quartet sum at most two minus the number of mandatory H faces; signed completion graph at each triple with known weight a and r odd-degree vertices requires at least a+r/2 total weight (increase by one if r=2 and the joining edge already occupied), at most 4f(t)−t_t.
+
+Ledger by X partition, with final rejection codes 2 (three-cycle pair), 3 (three-cycle point), 4 (long-cycle pair), 7 (knownValid). If there are several possible skip sets take the maximum rejection code only after all fail.
+
+    X         classes   leaves      2    3    4    7
+    6               1        0
+    3+3            24      136     94   40    0    2
+    7              10        0
+    6+1            35        0
+    5+2            92        0
+    4+3           971     1580    235  300  822  223
+    5+1+1          90        0
+    4+2+1         561        3      0    0    3    0
+    3+3+1        3366     1579    787  685    0  107
+    3+2+2         785       24     21    2    0    1
+
+No survivors among 3,322 leaves. This proves only that every internal quartet of A has at most three H faces; the case with no four-face internal quartet is separate.

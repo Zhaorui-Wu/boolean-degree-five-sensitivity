@@ -1,0 +1,21 @@
+# One double, nine units: 6+3 and 5+4
+
+Assume H9mark.md, H9strict.md and the pretests from H9high.md. The H′ graph results from an arbitrary minimum internal repair of A and the sum e of unit-component costs is at least seven. Run node bool145-alternative-H9mid.js, equivalently verify9mid() or pass the individual index list [0] for 6+3 and [2] for 5+4. The default indices here are just those two; compare the complete H9mid.json.
+
+## Enumeration
+
+* For each component size j between three and six use the connected-generation and projection routines from H9mark.md. Omit any component of point-degree excess above four greater than nine by H9high.md. Each component loses at most two from its size, so require raw capacity ≥j−2 and find all local projections with cost ≥j−2 using exact(...,true), that is, enforcing quartet caps only on quartets of the component. Keep the support class with its maximum such cost. For use also in other partitions, a singleton has maximum zero and a pair one.
+* Glue components using place as in H9mark.md. Reject four-overlaps between distinct components. Require union size at least thirteen and sum E of separate cost maxima at least seven. At partial placements bound future union growth by j+4, future cost by j (by zero for a singleton and one for a pair). The necessary tests early and subset and the point-type, ten-set, and exact residual placement traversal roles are precisely as in H9high.md. Fold unit classes after early by canon, which preserves all component data: the decomposition into components is intrinsic and their maximum costs are invariant under relabeling.
+* As in H9mark.md the checker can skip up to E−7 of the cyclic components, allowing them not to have full cost, and it tests all such skip sets. A retained full cycle has its three required H′ faces in each petal quartet, with its core triple missing. Those quartets are necessarily external to A since H′ was repaired there, and they lie in just two unit supports. Hence in the original H they still have exactly three faces, the core triple is true and no positive coface is possible.
+* On retained cycles apply the three-cycle point and pair guards, long-cycle pair guard and exterior witness lower bound as in H9mark.md. Here W=0 in cycleCheck, so no W-based exclusion is used. No forced-present triple can also be a forced true core, negative units can contain at most seven forced H triples and A at most eight, and no positive extension of a petal quartet is allowed. Run knownValid as in H9mark.md with these prescribed faces and banned quartets, including the ten-set, inferred-positive, quartet bound and odd-label completion bound. A failure of screen requires rejection at every skip set (reporting the maximum failure code).
+* After screen, at a point on A and one unit sharing only that point, with sole local residual a cubic, use literature/pairdual/mix0.md (both singleton choices, either sign). The extra positive test in mixed is not used in these two partitions. For reference it is H8332.md late step 2: at a point with just A and a unit plus one doubled positive, the only unexcluded orientation has actual overlap one and the doubled positive meeting A in three labels. In particular it is not invoked on a point with a singleton departure or any exceptional cubic.
+
+## Ledger
+
+Maximum-cost histograms of classes (in increasing cost order j−2, j−1, j): j=3 [1,1,1], j=4 [5,4,1], j=5 [32,10,1], j=6 [245,18,1].
+
+    part  complete joins  early canonical  A trials   domain  ten    nodes   leaves  codes
+    6+3          174269              998   132886    29560  22369   51937      32  9:32
+    5+4          137696             1473   155398    57627  49496  151055    1033  4:872,5:2,9:144,10:15
+
+Here 4 denotes the long-cycle pair guard, 5 the exterior witness test, 9 knownValid, 10 mix0. For clarity, the fifteen final leaves all have residual BB with sole b at point mask 128 and derivative intersection sizes of b with (A,unit) equal to (1,1) three times and (1,0) twelve times. No placement survives either partition.

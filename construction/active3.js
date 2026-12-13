@@ -1,0 +1,208 @@
+function at3(){
+ let M=[{"m":6,"T":[7,13,19,25,38,44,50,56],"s":[0,0,0,0,0,0],"z":[0,0,0,0,0,0,0]},{"m":7,"T":[7,13,19,25,38,50,76,88,100,112],"s":[0,0,-1,0,-1,0,0],"z":[0,0,0,0,0,0,0,0]},{"m":8,"T":[7,13,19,25,38,50,76,100,152,176,200,224],"s":[0,0,-1,-1,-1,-1,0,0],"z":[0,0,0,0,0,0,0,0,0]},{"m":9,"T":[7,13,19,25,50,70,98,140,196,280,304,352,392,448],"s":[0,-1,-1,-1,-1,0,-1,0,-1],"z":[0,0,0,1,0,0,0,0,0,0]},{"m":10,"T":[7,13,19,25,50,70,98,140,196,280,304,392,608,704,800,896],"s":[0,-1,-1,-1,-1,-1,-1,-1,-1,0],"z":[0,0,0,4,0,0,0,0,0,0,0]}],range=n=>Array.from({length:n},(_,i)=>i),idx=x=>31-Math.clz32(x),bits=x=>{let a=[];for(;x;x&=x-1)a.push(x&-x);return a},w=x=>x.toString(2).split('1').length-1, U=1023,L=[1024,2048,4096],D=range(8192).map(w),H=512
+ function act(row){
+    let {m,T}=row,A=range(m).map(i=>1<<i),V=Array(1024).fill(0),M=A.map(a=>T.filter(t=>t&a).length)
+    for(let t of T)for(let i of bits(t))V[t-i]=1
+    let R=[],p=[]
+    function rec(rem){
+       if(!rem){R.push(p.slice());return}
+       let i=p.length
+       outer:for(let y=rem;y;y&=y-1){let x=y&-y
+          if(M[i]!=M[idx(x)])continue
+          for(let j=0;j<i;j++)if(V[A[i]|A[j]]!=V[x|p[j]])continue outer
+          for(let j=0;j<i;j++)for(let k=0;k<j;k++)if(T.includes(A[i]|A[j]|A[k])!=T.includes(x|p[j]|p[k]))continue outer
+          p.push(x);rec(rem^x);p.pop()
+       }
+    }
+    rec((1<<m)-1)
+    return R
+ }
+ function catalog(row){
+    let {m,T}=row,G=act(row),J=range(m),list=[]
+    for(let i of J)for(let j of J){
+       if(i==j||G.some(p=>idx(p[i])*m+idx(p[j])<i*m+j))continue
+       let ord=J.filter(k=>k!=i&&k!=j),map=J.map(k=>1<<(k==i?10:k==j?11:ord.indexOf(k))),
+        ts=T.map(t=>bits(t).reduce((a,x)=>a|map[idx(x)],0)),n=m-2,K=(1<<n)-1,
+        F=L.slice(0,2).map(b=>ts.filter(t=>t&b).map(t=>t-b)),ee=F.map(A=>A.reduce((a,x)=>a|x,0)),deg=F.map(A=>A.length),h=ee[0]&2048?1:0,
+        C=F.map((A,p)=>{
+          let r=L[1-p],start=h?r:A[0]&-A[0],v=[start]
+          while(v.length<A.length){let i=v.at(-1),j=v.at(-2)||0;v.push(A.find(x=>x&i&&!(x&j))-i)}
+          return v
+        }),aut=G.filter(p=>idx(p[i])==i&&idx(p[j])==j).map(p=>ord.map(k=>map[idx(p[k])]))
+       let B=new Int8Array(128*2),U0=range(1<<n)
+       for(let v of U0){let E=0;for(let x of bits(v))for(let y of bits(v))if(x<y&&ts.some(t=>(t&(x|y))==(x|y)))E++
+         B[v]=1-D[v]+E-ts.filter(t=>(t&v)==t).length
+       }
+       list.push({m,i,j,n,K,ts,F,C,h,deg,ee,aut,B})
+    }
+    return {m,count:G.length,list}
+ }
+ let roots=M.map(catalog)
+ return {M,range,idx,bits,w,U,L,D,H,act,catalog,roots}
+}
+
+function glue(E){
+ let {roots,U,L,D,H,range,idx,bits}=E,X=range(10).map(i=>1<<i)
+ function *embed(R,targets,known){
+   let b=Array(R.n).fill(0),seen=new Set
+   function *cycle(pos,u){
+      if(pos<targets.length){
+          let C=R.C[pos],T=targets[pos],n=C.length
+          if(T.length!=n)return
+          for(let shift=0;shift<(R.h?1:n);shift++)for(let sign of [-1,1]){
+             let x=u,ok=true
+             for(let i=R.h;i<n;i++){
+                let k=idx(C[i]),v=T[(shift+sign*i+n)%n];if(b[k]){if(b[k]!=v){ok=false;break}}else if(x&v){ok=false;break}else{x|=v;b[k]=v}
+             }
+             if(ok)yield*cycle(pos+1,x)
+             let j=x^u;if(j)for(let i=0;i<b.length;i++)if(b[i]&j)b[i]=0
+          }
+          return
+      }
+      let i=b.indexOf(0)
+      if(i<0){
+          let h=1e12;for(let p of R.aut){let z=0;for(let x of p)z=z*11+idx(b[idx(x)]);if(z<h)h=z}
+          if(seen.has(h))return;seen.add(h)
+          yield b.slice();return
+      }
+      let r=U&~u,p=r&~known;
+      for(let z=(r&known)|(p&-p);z;z&=z-1){b[i]=z&-z;yield*cycle(pos,u|b[i]);b[i]=0}
+   }
+   yield*cycle(0,0)
+ }
+ function *list(m,n,r,demand=0){
+    let [B,C,F]=[m,n,r].map(v=>roots[v-6].list)
+    for(let b of B)for(let c of C)if(b.h==c.h&&b.deg[0]==c.deg[0]){
+       let G=F.filter(d=>d.h==b.h&&d.deg[0]==b.deg[1]&&d.deg[1]==c.deg[1]);if(!G.length)continue
+       for(let P of embed(c,[b.C[0]],b.K)){
+          let k=P.reduce((u,z)=>u|z,b.K),t=c.C[1].map(x=>x>U?x:P[idx(x)])
+          for(let d of G)for(let Q of embed(d,[b.C[1],t],k))yield {b,c,d,P,Q,k:Q.reduce((u,z)=>u|z,k)}
+       }
+    }
+ }
+ let groups=[]
+ for(let m=6;m<=10;m++)for(let n=6;n<=Math.min(9,m);n++)for(let r=6;r<=n;r++)groups.push([m,n,r])
+ function count(A=groups){let log={};for(let K of A){let t=Date.now(),stats=[0,0,0,0,0,0,0,0,0,0],S={}
+   for(let p of list(...K)){stats[p.b.h]++;stats[2+10-D[p.k]]++}
+   log[K.join("")]=[Date.now()-t,...stats]
+ }return log}
+ return {embed,list,count,groups,X}
+}
+
+function make3(E){
+ let {D,idx,bits,U,H,L,range}=E,ALL=8192,sgn=Int8Array.from(D,w=>w&1?-1:1),
+    lut=Uint8Array.from(D,w=>w<=2?1:0),ov=Array.from({length:8},(_,i)=>i<<10)
+ let Y=range(512),R=range(8),tcnt=0
+ function supports(P){
+    let {b,c,d,P:A,Q:B}=P,tri=new Set,two=new Set, reps=[[b,L[0],Y.slice(0,b.n).map(i=>1<<i),L[1],L[2]],[c,L[1],A,L[0],L[2]],[d,L[2],B,L[0],L[1]]]
+    for(let [r,k,p,j,l] of reps){
+       let M=[...p];M[10]=j;M[11]=l
+       let F=r.ts.map(t=>bits(t).reduce((s,x)=>s|M[idx(x)],0))
+       for(let v of F)tri.add(k|v)
+       for(let x of [...p,j,l])if(F.filter(t=>t&x).length==5)two.add(k|x)
+    }
+    return {tri:[...tri],two:[...two]}
+ }
+ function project(P,short=false){
+    let {tri,two}=supports(P),N=8*H,Z=new Int8Array(N)
+    for(let t of tri)Z[(t&H-1)+(t>>1&3584)]=1
+    for(let t of two)Z[(t&H-1)+(t>>1&3584)]=-1
+    fwt(Z)
+    let A=new Int8Array(H),B=new Int8Array(H),E=0,F=0,M=[0,0,0,0],J=[]
+    for(let i=0;i<H;i++){
+       let x=-32,y=32,p=D[i],r=p>7
+       for(let j=0;j<8;j++){
+          let q=Z[i+j*H],k=r?13-p-D[j]:p+D[j],l=k? -16:16,h=k?16:16
+          if(k==1)l=h=0;if(k==2)h=0;
+          if(x<l-q)x=l-q;if(y>h-q)y=h-q
+       }
+       if(y<x)return
+       if((y-x)%16)throw Error('mod')
+       let n=1+(y-x)/16;A[i]=x;B[i]=y;M[n]++
+       E+=n==3?0:Math.min(x*x,y*y);F+=Math.max(x*x,y*y)
+    }
+    let base=54-two.length-tri.length,lo=Math.max(1,Math.ceil((E/H-base-10)/6)),hi=Math.min(2,Math.floor((F/H-base)/6))
+    return {A,B,E:E/H,F:F/H,M,tri,two,base,Z,lo,hi}
+ }
+ function fwt(v){for(let k=1,n=v.length;k<n;k*=2)for(let b=0;b<n;b+=2*k)for(let a=b;a<b+k;a++){let e=v[a],f=v[a+k];v[a]=e+f;v[a+k]=e-f}return v}
+ return {project,supports,fwt}
+}
+
+function px3(E,F){
+ let {D,H}=E,{fwt}=F,I=Array.from({length:H},(_,i)=>i),T=I.filter(i=>D[i]==1||D[i]==2),Q=I.filter(i=>D[i]==3||D[i]==4),P=262144,
+ X=new Float64Array(H),U=X.slice(),Y=X.slice(),trans=t=>Math.floor((t+256)/512)
+ function checker(A,opt={}){
+    let {A:l,B:h,base,tri,two}=A,steps=opt.S??60,δ=opt.δ??5,ck=opt.ck??[4,8,16,32,60],B=20-two.length,W=36-tri.length,
+        gap=0,best=-1e16,it=0
+    X.fill(0)
+    function test(){
+       let v=0
+       for(let j=0;j<H;j++){
+          let d=Y[j]=8*(X[j]-U[j]),a=l[j],b=h[j]
+          v+=Math.min((P*a-d)*a,(P*b-d)*b,b-a==32?0:1e15)
+       }
+       fwt(Y)
+       let c=T.map(j=>Y[j]).sort((a,b)=>b-a),q=Q.map(j=>Y[j]).sort((a,b)=>a-b),vv=1e15
+       for(let u=1;u<=2;u++){
+          let z=u*Y[0]-P*H*(base+6*u+2*δ)
+          if(B+2*u<0||B+2*u>45||W+u<0||W+u+2*δ>210)throw Error('counts')
+          for(let i=0;i<B+2*u;i++)z-=c[i]
+          for(let i=0;i<W+u+δ;i++)z+=q[i]
+          for(let n=0;n<δ;n++)z-=q[q.length-1-n]
+          if(z<vv)vv=z
+       }
+       if(!Number.isSafeInteger(v+vv))throw Error('gap')
+       return v+vv
+    }
+    for(let step=1;step<=steps;step++){
+       for(let i=0;i<H;i++){
+          let a=l[i],b=h[i],x=X[i],u
+          if(a==b)u=P*a
+          else if(b-a==32)u=x>2*P?Math.min(16*P,x-2*P):x<-2*P?Math.max(-16*P,x+2*P):0
+          else u=Math.max(P*a,Math.min(P*b,x-P*(a+8)/4))
+          U[i]=u;Y[i]=2*u-x
+       }
+       if(step==steps||ck.includes(step)){
+          gap=test()
+          if(gap>best)best=gap
+          if(gap>0||step==steps)return [step,best]
+          for(let j=0;j<H;j++)Y[j]=2*U[j]-X[j]
+       }
+       fwt(Y)
+       Y[0]=Math.max(P,Math.min(2*P,trans(Y[0])+3*P/4))
+       for(let j=1;j<H;j++){
+         let k=D[j]
+         if(k>4){Y[j]=0;continue}
+         let x=trans(Y[j])
+         Y[j]=k<=2?Math.max(-P,Math.min(0,x)):x>=0?Math.min(P,x):Math.max(-P,Math.min(0,x+P/4))
+       }
+       fwt(Y)
+       for(let j=0;j<H;j++){
+         X[j]+=Math.floor((9*(Y[j]-U[j])+2)/5)
+         if(Math.abs(X[j])>1e9)throw Error('range')
+       }
+    }
+ }
+ return {checker}
+}
+
+function batch(G,opt={}){
+ let {E,A,F,X}=G,R={},start=Date.now()
+ for(let g of (opt.groups||A.groups)){
+    let ct=[0,0,0,0,0],un=[],K=g.join(""),n=0,occ={},low=1e15
+    for(let p of A.list(...g)){
+       let t=n++;if(opt.mod&&t%opt.mod!=opt.rem)continue
+       ct[p.b.h]++
+       let a=F.project(p);if(!a){ct[2]++;continue}
+       let [step,gap]=X.checker(a,opt);if(gap>0){ct[3]++;if(gap<low)low=gap;occ[step]=(occ[step]||0)+1}
+       else {ct[4]++;un.push([t,gap])}
+    }
+    R[K]={ct,occ,low,un}
+ }
+ return {R,ms:Date.now()-start}
+}
+
+function tripleStar(first=0,last=30,opt={}){
+ let E=at3(),A=glue(E),F=make3(E),X=px3(E,F)
+ return batch({E,A,F,X},{...opt,groups:A.groups.slice(first,last)})
+}

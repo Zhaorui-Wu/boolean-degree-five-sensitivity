@@ -1,0 +1,434 @@
+"use strict";
+const bits=n=>{let a=[];for(let i=n;i;i&=i-1)a.push(i&-i);return a};
+const pc=n=>{let c=0;for(;n;n&=n-1)c++;return c};
+const union=A=>A.reduce((m,x)=>m|x,0);
+const sum=A=>A.reduce((m,x)=>m+x,0);
+const sort=A=>A.sort((a,b)=>a-b);
+const sortd=A=>A.sort((a,b)=>b-a);
+const hist=A=>{let h={};for(let a of A)h[a]=(h[a]||0)+1;return h};
+const canon=A=>{
+  const V=bits(union(A)), n=A.length;
+  // columns labelled by incidence with supports, repeated when identical
+  const C=V.map(v=>sum(A.map((e,i)=>v&e?1<<i:0)));
+  // sort rows by pairwise intersection histogram and their column counts
+  const R=A.map((e,i)=>sort(A.map(f=>pc(e&f))).join("")+":"+sort(C.filter(x=>x&(1<<i)).map(pc)).join(""));
+  const U=[...R].sort();
+  let best;
+  function rec(i,m,H) {
+    if(i===n) {
+      let t=String.fromCharCode(...sort(H.map(x=>x+32)));
+      if(best===undefined||t<best)best=t;
+      return;
+    }
+    const seen=[];
+    for(let j=0;j<n;++j) if(!(m>>j&1)&&R[j]===U[i]) {
+      // twin supports: transposition preserves the multiset of columns
+      if(seen.some(k=>C.every((x,l)=>!((x>>j^x>>k)&1)||C.includes(x^(1<<j)^(1<<k))&&C.filter(y=>y===x).length===C.filter(y=>y===(x^(1<<j)^(1<<k))).length))) continue;
+      seen.push(j);
+      rec(i+1,m|(1<<j),H.map((v,l)=>v|((C[l]>>j&1)<<i)));
+    }
+  }
+  rec(0,0,V.map(()=>0));
+  return best;
+};
+function next(P) {
+  const B=new Map();
+  for(const A of P) {
+    let W=union(A),X=W|(W+1);
+    for(let S of A)for(let a of bits(S))for(let b of bits(X^S)) {
+      let U=a^b^S;if(A.includes(U))continue;
+      const M=A.concat(U), k=canon(M);
+      if(!B.has(k)) B.set(k,M);
+    }
+  }
+  return [...B.values()];
+}
+const moments=A=>{
+  let M=new Map();
+  A.forEach((x,i)=>{for(let a of bits(x)){let q=a^x;M.set(q,(M.get(q)||0)+1);}});
+  return M;
+};
+
+const nsub=(a,n)=>n===0?[[]]:a.flatMap((x,i)=>nsub(a.slice(i+1),n-1).map(U=>[x,...U]));
+const F=q=>bits(q).map(x=>x^q);
+
+const waste=A=>sum(bits(union(A)).map(v=>Math.max(0,degree(A,v)-3)));
+const degree=(A,v)=>A.filter(t=>t&v).length;
+const sub=(a,b)=>(a&b)===a;
+const charge=z=>z<=0?0:z*(z+1)/2;
+
+const V=bits(16383);
+function add(U,k=5){
+ const C=[16383];let L=C;
+ for(let a of U)L=L.flatMap(c=>[c&a,c&~a]).filter(x=>x);
+ let out=[];
+ function go(i,r,q){
+  if(!r){out.push(q);return;}
+  if(i===L.length)return;
+  let v=0;
+  for(let u=L[i];;u&=u-1){
+    go(i+1,r-pc(v),q|v);
+    if(!u||pc(v)===r)break;v|=u&-u;
+  }
+ }
+ go(0,k,0);return out;
+}
+function more(U,sep,n){
+ let L=U;
+ for(let k=0;k<n;k++){
+   let M=new Map();
+   for(let A of L)for(let r of add(A)){
+    if(A.includes(r)||A.slice(0,sep).some(q=>pc(q&r)>=4)||k&&!A.slice(sep).some(q=>pc(q&r)===4))continue;
+    let B=A.concat(r);if(waste(B)>8)continue;
+    M.set(canon(B),B);
+   }
+   L=[...M.values()];
+ }
+ return L;
+}
+
+const cap=U=>sum([...moments(U).values()].map(x=>Math.floor(x/2)));
+const keep=U=>{
+ if(cap(U)<4)return false;
+ let x=0,y=0,low=0;
+ for(let v of V){
+   let n=degree(U,v);
+   if(!n)x++;
+   if(n===1)y++;
+ }
+ return x<=4&&2*x+y<=10;
+};
+function blocks(p){
+ let n=+p[0],U=[[31]];
+ for(let i=1;i<n;i++)U=next(U).filter(A=>waste(A)<=8);
+ let src=U;
+ for(let i=1;i<p.length;i++){
+   let k=+p[i];
+   let need=4-sum([...p.slice(i)].map(a=>+a===1?0:+a===2?1:3));
+   src=src.filter(A=>cap(A)>=need);
+   src=more(src,n,k);n+=k;
+ }
+ return src.filter(U=>keep(U)&&pc(16383^union(U))<=3);
+}
+
+
+const ALL=16383;
+const SUB=Array.from({length:16384},()=>[]);
+function subs(m,n){
+ if(n<0||n>pc(m))return [];
+ return SUB[m][n]||=nsub(bits(m),n).map(union);
+}
+const weight=i=>i<7?1:2;
+// If 1 or 2 heavy supports still missing, require each missing one inside 
+// a ten-set when even all the other missing supports would not suffice.
+function requireC(N,r,P=1){
+ let inside=ALL;
+ for(let i=0;i<N.length;++i)for(let j=0;j<i;++j)if(!(N[i]&N[j])){
+    let D=N[i]|N[j],bal=0,top=0;
+    for(let k=0;k<N.length;++k)if(sub(N[k],D)){
+      let l=N.indexOf(N[k]^D);
+      if(l<0){let w=weight(k);bal+=w;if(top<w)top=w;}
+      else if(l<k)bal-=weight(k)*weight(l);
+    }
+    if(bal+2*r+P*(r?2:top)<0)return 0;
+    if(r&&bal+2*(r-1)+P*(r>1?2:top)<0)inside&=D;
+ }
+ return inside;
+}
+function hard3(x,y,z){
+ return pc(x&~(y|z))>=3||pc(y&~(x|z))>=3||pc(z&~(x|y))>=3||pc(x&y&z)===3&&pc(x|y|z)===6;
+}
+function run(p,opts={}){
+ const systems=blocks(p),t=Date.now(),stat={p,systems:systems.length,pre:0,as:0,bs:0,tests:0,partial:0,term:{},opens:0,examples:[]};
+ for(let j=opts.k||0;j<systems.length;j+=(opts.count||1)){
+   let U=systems[j];
+   let X=ALL^union(U),y=0,F0=0,F1=0,F2=0;
+   let by=V.map(v=>U.filter(u=>u&v));
+   let cn=Array(7).fill(0);
+   for(let i=0;i<14;i++){
+     let e=by[i],v=1<<i;
+     if(e.length===1)y|=v;
+     cn[e.length]|=v;
+     if(e.length===3&&hard3(...e))F0|=v;
+   }
+   if(X&&!requireC(U,0)||!requireC(U,2))continue;
+   let mand=(X|y),H=0;
+   if(2*pc(X)+pc(y)+pc(F0)>15)continue;
+   ++stat.pre;
+   let Q=[...moments(U)].filter(([q,m])=>m>=2);
+   let old=waste(U),eligible=ALL^X;
+   let highs=ALL^(X|y|cn[2]);
+   for(let A of add(U)){
+      if(!sub(X,A)||U.includes(A))continue;
+      let wa=old+pc(A&highs);if(wa>8)continue;
+      let N=U.concat(A);
+      let m1=X|(y&~A),m2=(y&A)|(cn[2]&~A),m3=F0&~A;
+      for(let v=cn[2]&A;v;v&=v-1){
+        let bit=v&-v,[e,f]=by[31-Math.clz32(bit)];
+        if(hard3(e,f,A))m3|=bit;
+      }
+      if(pc(m1)>5||2*pc(m1)+pc(m2|m3)>10)continue;
+      let L=requireC(N,1);
+      if(!sub(m1,L)||pc(L)<5)continue;
+      ++stat.as;
+      let hl=ALL^(m1|m2);
+      for(let br of subs(L&~m1,5-pc(m1))){
+        let B=br|m1;
+        if(B<=A||U.includes(B))continue;
+        let cost=wa+pc(B&hl);
+        if(cost>8)continue;
+        ++stat.bs;
+        let D=m1|(m2&~B),T=m3&~B;
+        if(pc(D|T)>5)continue;
+        if(cost>6&&(D&cn[2]))continue;
+        for(let v=m2&B;v;v&=v-1){
+          let bit=v&-v,[e,f]=by[31-Math.clz32(bit)];
+          if(hard3(e,f||A,B))T|=bit;
+        }
+        if(pc(D|T)>5)continue;
+        ++stat.tests;
+        let F=N.concat(B);
+        if(!requireC(F,0,1))continue;
+        let e=0,markA=false,markB=false;
+        for(let [q,n] of Q){
+           let a=sub(q,A),b=sub(q,B);
+           if(a&&!b)markA=true;
+           if(!a&&b)markB=true;
+           if(!a&&!b)e+=n>>1;
+        }
+        if(e+markA+markB<4)continue;
+        ++stat.partial;
+        terminal(F,by,D,T,A,B,Q,stat,opts);
+      }
+   }
+ }
+ stat.sec=(Date.now()-t)/1000;
+ return stat;
+}
+
+
+const hcache=new Map();
+function cap5(L){
+ let code=L.reduce((n,x)=>n*8+Math.min(x,6)+1,0);
+ if(hcache.has(code))return hcache.get(code);
+ let R=-1;
+ // A subset of edges is free iff its degrees are all <= 2. 
+ if(L.some(x=>x<0))return -1;
+ let Q=[];
+ for(let i=0;i<5;i++)for(let j=0;j<i;j++)Q.push([i,j]);
+ let dp=new Int8Array(1024);
+ for(let m=0;m<1024;m++){
+   let d=[0,0,0,0,0],size=0;
+   for(let u=m;u;u&=u-1){let [i,j]=Q[31-Math.clz32(u&-u)];++d[i];++d[j];++size;}
+   if(d.some(x=>x>2)){
+      let z=20;
+      for(let u=m;u;u&=u-1)z=Math.min(z,1+dp[m^(u&-u)]);
+      dp[m]=z;
+   }
+   if(size>8||d.some((x,i)=>x>L[i]))continue;
+   if(size+d.filter((x,i)=>x<L[i]).length<7)continue;
+   if(dp[m]>R)R=dp[m];
+ }
+ hcache.set(code,R);return R;
+}
+function forced(N,P){
+ const known=P?[P]:[];
+ for(let i=0;i<N.length;i++)for(let j=0;j<i;j++)if(!(N[i]&N[j])){
+    let D=N[i]|N[j],bal=0,pos=[];
+    for(let k=0;k<N.length;k++)if(sub(N[k],D)){
+      let u=N[k]^D,l=N.indexOf(u);
+      if(l<0){bal+=weight(k)*(1+ +(u===P));pos.push(u);}
+      else if(l<k)bal-=weight(k)*weight(l);
+    }
+    if(bal===0)for(let x of pos)if(!known.includes(x))known.push(x);
+ }
+ return known;
+}
+function board(N,p,X,Q){
+ let A=N[7],B=N[8],P=p==='P'?X:0;
+ let K=forced(N,P);
+ const limit=q=>{
+   let m=0;for(let j=0;j<N.length;j++)if(sub(q,N[j]))m+=weight(j);
+   for(let k of K)if(sub(q,k))m-=1+ +(k===P);
+   return 2+Math.floor(m/2);
+ };
+ let da=cap5(F(A).map(limit)),db=cap5(F(B).map(limit));
+ if(da<0||db<0)return null;
+ let h=da+db;
+
+ return {limit,h};
+}
+
+function options(L){
+ const M=moments(L), Q=[],k=L.length;for(let [q,m]of M)if(m>=2)Q.push(q);
+ let n=1<<Q.length,D=new Int8Array(n),capAll=16383,starAll=16383,count=0;
+ function go(i,P,N,E,m){
+  if(L.some(s=>[...P].filter(x=>sub(x,s)).length>7))return;
+  if(i<Q.length){
+    go(i+1,P,N,E,m);
+    let q=Q[i];
+    for(let t of F(q).concat(M.get(q)>=4?[0]:[])){
+     if(P.has(t))continue;
+     let T=F(q).filter(y=>y!==t);
+     if(T.some(y=>N.has(y)))continue;
+     go(i+1,new Set([...P,...T]),new Set([...N,t]),E.concat([T]),m|(1<<i));
+    }
+    return;
+  }
+  for(let [q,b]of M)if((b<2||!(m>>Q.indexOf(q)&1))&&F(q).filter(t=>P.has(t)).length>2)return;
+  let best=100,cap=0;
+  function search(Y){
+   if(Y.length>best)return;
+   for(let e of E){
+    let T=e.filter(t=>!Y.includes(t)); if(T.length<=2)continue;
+    for(let t of T)search(Y.concat(t));
+    return;
+   }
+   if(Y.length<best)cap=0;
+   best=Y.length;
+   if(best===3)cap|=Y.reduce((a,b)=>a&b);
+  }
+  search([]);
+  if(best>D[m])D[m]=best;
+  if(best===3){
+    let star=0;
+    for(let K of nsub(L,3)){
+     let t=K.reduce((a,b)=>a&b);
+     if(pc(t)===3&&pc(union(K))===6&&N.has(t)&&bits(union(K)^t).every(x=>M.get(t|x)===2&&(m>>Q.indexOf(t|x)&1)))star|=t;
+    }
+    capAll&=cap;starAll&=star;++count;
+  }
+ }
+ go(0,new Set(),new Set(),[],0);
+ for(let i=0;i<n;i++)for(let j=1;j<n;j*=2)if(i&j)D[i]=Math.max(D[i],D[i^j]);
+ let T=L.reduce((a,b)=>a&b);
+ return {Q,k,D,T,capAll,starAll,count};
+}
+
+
+const memo=new Map();
+function optionMemo(rows){let k=rows.join(',');if(!memo.has(k))memo.set(k,options(rows));return memo.get(k);}
+function check43(N,p,X,A,B,Q,opts){
+ const board0=board(N,p,X,Q);
+ if(!board0)return 'forced';
+ const {limit,h}=board0;
+ let la=0,lb=0;
+ for(let [q,n]of Q){
+   let a=sub(q,A),b=sub(q,B);
+   if(a&&!b&&limit(q)>=4)la|=q;
+   if(b&&!a&&limit(q)>=4)lb|=q;
+ }
+ let H=Math.min(h,4+ +!!la+ +!!lb);
+ let L=N.slice(0,4),M=N.slice(4,7);
+ let C=optionMemo(L),d=0;
+ for(let i=0;i<C.Q.length;i++){
+   let q=C.Q[i];if(!sub(q,A)&&!sub(q,B)&&limit(q)>=3)d|=1<<i;
+ }
+ let a=C.D[d],b=0;
+ for(let [q,n] of moments(M))if(n>1&&!sub(q,A)&&!sub(q,B)&&limit(q)>=3)b++;
+ let t=M.reduce((x,y)=>x&y);
+ let pure=v=>!(v&X)&&degree(N,v)===3;
+ if(b===2&&pc(union(M))===7&&bits(t).some(pure))b=1;
+ if(a===4){
+    let T=C.T,Y=N.slice(4);if(p!=='S')Y=Y.concat(X);
+    if(pc(T)===3&&F(T).some(e=>!Y.some(w=>sub(e,w))))a=3;
+ }
+ if(H+a+b<8)return "cost";
+ if(H+a+b>8)return "";
+ if(a===4)return 'full4';
+ if(a!==3)return '';
+ if(!C.count)throw Error();
+ if(!la&&!lb&&H===4){
+   let hit=pc(A&B)===4?A&B:A|B;
+   if(C.capAll&hit&~(p==="S"?X:0))return 'hits';
+ }
+ if(bits(C.starAll).some(pure))return "pure";
+ for(let R of nsub(L,3)){
+   let T=R.reduce((x,y)=>x&y);
+   if(pc(T)!==3||pc(union(R))!==6||!sub(T,C.starAll))continue;
+   if(nsub(L,3).filter(Z=>pc(Z.reduce((x,y)=>x&y))===3&&pc(union(Z))===6).length>1)continue;
+   let Y=N.filter(w=>!R.includes(w));if(p!=="S")Y.push(X);
+   if(!F(T).some(e=>Y.some(u=>sub(e,u))))return "pair";
+   for(let v of bits(T)){
+      let Z=Y.filter(u=>u&v);
+      if(!Z.length)return "core";
+      if(Z.length===1&&pc(Z[0]&T)===1&&Z[0]!==A&&Z[0]!==B)return "lone";
+   }
+ }
+ return "";
+}
+
+
+function disj(F,P){
+ let n=F.length;
+ for(let j=0;j<n;j++)for(let i=0;i<j;i++)if(!(F[i]&F[j])){
+   let u=F[i]|F[j],d=0;
+   for(let k=0;k<n;k++)if(sub(F[k],u)){
+     let t=F[k]^u,l=F.indexOf(t);
+     if(l<0)d+=weight(k)*(1+ +(t===P));
+     else if(k<l)d-=weight(k)*weight(l);
+   }
+   if(d<0)return false;
+ }
+ return true;
+}
+function terminal(N,by,D,T,A,B,Q,stat,opts){
+ let X=D|T,need=pc(X),canP=true,canB=need<=3,canS=need<=1;
+ const arr=[];
+ for(let v of bits(D)){
+   let m=N.filter(t=>t&v),[x,y]=m,n=pc(x&y),h=+(x===A)+ +(y===A||y===B);
+   arr.push([v,x,y,n,h]);
+   if(!h||n===4||h===1&&n===3)canP=false;
+   
+   canS=false;
+ }
+ if(!canP&&!canB&&!canS)return;
+ function add(p,X){
+   let k=p+'all';
+   stat.term[k]=(stat.term[k]||0)+1;
+   if(stat.p!=="43")throw Error("unexpected assignment");
+   let test=check43(N,p,X,A,B,Q,opts);
+   if(!test&&p==="P"&&arr.some(([v,x,y,n,h])=>n===1&&h===1&&pc((X^v)&x)===1&&pc((X^v)&y)===3))test="P110130";
+   k=p+(test||'open');stat.term[k]=(stat.term[k]||0)+1;
+   if(!test){
+     stat.opens++;
+     if(stat.examples.length<(opts.max||10))stat.examples.push([N,p,X]);
+   }
+ }
+ if(canP){
+   let C=new Int16Array(16384);
+   for(let t of N)for(let u=t;u;u&=u-1)C[u&-u]|=t;
+   let z=ALL;
+   for(let v=X;v;v&=v-1)z&=C[v&-v];
+   if(sub(X,z))outer:for(let r of subs(z^X,5-need)){
+     let P=X|r;if(N.includes(P))continue;
+     for(let u=r;u;u&=u-1)if(!sub(P,C[u&-u]))continue outer;
+     if(!disj(N,P))continue;
+     add('P',P);
+   }
+ }
+ if((canB||canS)&&disj(N,0)){
+   if(canB)outer:for(let r of subs(ALL^X,3-need)){
+     let b=X|r;
+     for(let [v,x,y,m,h] of arr){
+       let e=b^v;
+       if(m===4&&!(e&(x|y)))continue outer;
+     }
+     add('B',b);
+   }
+   if(canS)for(let r of subs(ALL^X,1-need))add('S',X|r);
+ }
+}
+
+function main(){
+ let control=cap5([2,1,3,3,3]);
+ if(control!==1)throw Error("control");
+ let ledger=[];
+ for(let p of ["7","61","52","43"]){
+   let z=run(p);delete z.sec;
+   if(z.opens)throw Error(JSON.stringify(z));
+   ledger.push(z);
+ }
+ return {control,ledger};
+}
+console.log(JSON.stringify(main()));
