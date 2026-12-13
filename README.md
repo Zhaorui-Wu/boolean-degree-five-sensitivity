@@ -6,7 +6,9 @@
 
 For a Boolean function, the sensitivity at an input is the number of single-bit flips that change its value. Let $B_5$ be the largest such number over all inputs and all Boolean functions of real multilinear degree at most five, in any finite dimension.
 
-**Claim: $B_5 = 13$.** A construction attaining 13 is already known. The contribution here is the upper bound: we rule out a function on 14 bits satisfying
+**Claim: $B_5 = 13$.** The lower bound was already known from [Wei et al.](CREDITS.md). This repository also includes [an independent witness and verification programs](lower-bound/), obtained on 12 August 2026 and not released at the time. Its truth-table weight (3,584 versus 4,096) proves NPN-inequivalence to their published witness. We make no priority claim for the lower bound.
+
+The main contribution is the upper bound: we rule out a function on 14 bits satisfying
 
 $$
 f(0)=0,\qquad f(e_i)=1\quad(1\le i\le 14),\qquad \deg_{\mathbb R} f\le 5.

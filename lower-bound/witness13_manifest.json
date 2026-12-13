@@ -1,0 +1,52 @@
+{
+  "construction": "F=Q(NAE3(x1,x2,x3),NAE3(x4,x5,x6),x7,...,x13)",
+  "indexing": "mask bit 0 is x1 (or q1); truth bits are ordered by increasing mask",
+  "outer_hex": "18fafcee88a0c0e788caacee8800007788aaccee81a5c3e7810305778105037788c0a0e788a0c0e781c3a5e711335577880000771135537781030577113f5f7e",
+  "outer_nonzero_coefficients_by_weighted_degree": {
+    "1": 7,
+    "2": 23,
+    "3": 34,
+    "4": 36,
+    "5": 26
+  },
+  "parity_dual": {
+    "algebraic_degree": 5,
+    "nonlinearity": 3584,
+    "ones": 4096,
+    "resiliency": 7,
+    "walsh_multiplicities": {
+      "-1024": 19,
+      "-512": 52,
+      "0": 8026,
+      "1024": 11,
+      "512": 84
+    },
+    "walsh_support_by_frequency_weight": {
+      "10": 57,
+      "11": 6,
+      "12": 7,
+      "13": 1,
+      "8": 90,
+      "9": 5
+    }
+  },
+  "sha256": {
+    "witness13_coefficients.csv": "c5aae8436fccea030282ed47a1ffb59c868a4334ed3b2616932d8ceaf4814168",
+    "witness13_outer_coefficients.csv": "900c30ab3d618a13cfaa000eda08214c9b3b88ed547258089f852540566c589d",
+    "witness13_outer_truth.csv": "883d90812fb5d9c72e5b90dab898b651e5aeeaaa0488c457811d4ca005bfab80",
+    "witness13_truth.csv": "75ddb33fc7c30d1623f8af663f810d2ba631855c6728c9bc24a3b14218ae71f4",
+    "witness13_truth_bits.txt": "01f99051fcd8d92635be9f7e49be8b7360c5f357405107d91b69bf4118f1ba9d"
+  },
+  "witness_degree": 5,
+  "witness_nonzero_coefficients": 581,
+  "witness_nonzero_coefficients_by_degree": {
+    "0": 0,
+    "1": 13,
+    "2": 78,
+    "3": 188,
+    "4": 212,
+    "5": 90
+  },
+  "witness_ones": 3584,
+  "witness_sensitivity_at_zero": 13
+}

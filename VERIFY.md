@@ -1,5 +1,18 @@
 # Reproducing the checks
 
+## Lower bound and comparison
+
+From the repository root, use Python 3.10+ without optimization:
+
+```sh
+python -B lower-bound/verify_witness13_from_artifacts.py
+python -B lower-bound/compare.py
+```
+
+The first command checks the August construction offline. The second checks inequivalence against a pinned Lean source from Wei et al. See the [lower-bound note](lower-bound/) for offline use and regeneration. These Python checks are separate from the Node.js suite.
+
+## Upper bound and package integrity
+
 Run commands from the repository root. The quick suite uses Node.js built-ins only. Run it before editing the archive. To check a modified copy of the proof, compare it with a clean checkout first.
 
 ```sh
